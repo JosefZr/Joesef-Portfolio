@@ -5,7 +5,7 @@ import Preloader from '../../components/preLoader';
 import Landing from '../../components/Landing';
 import Projects from '../../components/Projects';
 import Description from '../../components/Description';
-import SlidingImages from '../../components/SlidingImages';
+import MediaBuying from '../../components/MediaBuying';
 import Contact from '../../components/Contact';
 import Header from '../../components/Header';
 import BigProjectsSection from '../../components/bg-project-section';
@@ -23,17 +23,18 @@ export default function HomePage() {
     )()
   }, [])
   return (
-    <main className={styles.main}>
+    <main id="home" className={styles.main}>
       <AnimatePresence mode='wait'>
         {isLoading && <Preloader />}
       </AnimatePresence>
       <Header/>
       <Landing />
-      <Description />
-      <Projects />
+      <section id="about"><Description /></section>
+      <section id="work"><Projects /></section>
+      <MediaBuying />
       <BigProjectsSection/>
-      <SlidingImages />
-      <Contact />
+      {/* Contact moves while scrolling, so the link target is this still wrapper */}
+      <section id="contact" className={styles.contact}><Contact /></section>
     </main>
   );
 }

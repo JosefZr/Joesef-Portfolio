@@ -15,12 +15,14 @@ export default function Project({ index, title, manageModal, description, colors
       onMouseEnter={(e) => manageModal(true, index, e.clientX, e.clientY)}
       onMouseLeave={(e) => manageModal(false, index, e.clientX, e.clientY)}
       onMouseMove={(e) => manageModal(true, index, e.clientX, e.clientY)}
-      onClick={openLink}
-      role="link"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") openLink();
-      }}
+      {...(link && {
+        onClick: openLink,
+        role: "link",
+        tabIndex: 0,
+        onKeyDown: (e) => {
+          if (e.key === "Enter") openLink();
+        },
+      })}
     >
       <h2>{title}</h2>
       <p>{description}</p>

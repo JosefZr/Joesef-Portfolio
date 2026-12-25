@@ -1,3 +1,9 @@
 .main{
     margin: 0;
 }
+
+// same colour as the Contact block, so no white shows while it slides into place
+.contact{
+    background-color: #141516;
+    overflow-x: clip; // the sliding "Get in touch" button must not widen the page on phones
+}

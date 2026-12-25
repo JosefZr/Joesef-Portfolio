@@ -28,7 +28,6 @@ export default function Double({projects, reversed}) {
         //Change width of images between 33.33% and 66.66% based on cursor
         const firstImagePercent = 66.66 - (currentXPercent * 0.33);
         const secondImagePercent = 33.33 + (currentXPercent * 0.33);
-        console.log(secondImagePercent)
         firstImage.current.style.width = `${firstImagePercent}%`
         secondImage.current.style.width = `${secondImagePercent}%`
         
@@ -48,7 +47,6 @@ export default function Double({projects, reversed}) {
           <a href='https://lbdentalacademy.com/login' className={styles.stretchyWrapper} target="_blank" rel="noopener noreferrer">
             <img 
               src={`/images/${projects[0].src}`}
-              fill={true}
               alt={"image"}
             />
           </a>
@@ -60,10 +58,9 @@ export default function Double({projects, reversed}) {
         </div>
   
         <div ref={secondImage} className={styles.imageContainer}>
-          <a href='https://auto-car-git-main-josefzrs-projects.vercel.app' className={styles.stretchyWrapper} target="_blank" rel="noopener noreferrer">
+          <a href='https://auto-car-woad.vercel.app' className={styles.stretchyWrapper} target="_blank" rel="noopener noreferrer">
             <img 
               src={`/images/${projects[1].src}`}
-              fill={true}
               alt={"image"}
             />
           </a>

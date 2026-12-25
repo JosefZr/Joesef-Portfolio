@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Rounded from '../../common/RoundedButton';
 import Magnetic from '../../common/Magnetic';
+import { scrollToSection } from '../../lib/scrollToSection';
 
 export default function index() {
     const header = useRef(null);
@@ -43,22 +44,22 @@ export default function index() {
             </div>
             <div className={styles.nav}>
                 <Magnetic>
-                    <div className={styles.el}>
-                        <a>Work</a>
+                    <a href="#work" onClick={scrollToSection} className={styles.el}>
+                        Work
                         <div className={styles.indicator}></div>
-                    </div>
+                    </a>
                 </Magnetic>
                 <Magnetic>
-                    <div className={styles.el}>
-                        <a>About</a>
+                    <a href="#about" onClick={scrollToSection} className={styles.el}>
+                        About
                         <div className={styles.indicator}></div>
-                    </div>
+                    </a>
                 </Magnetic>
                 <Magnetic>
-                    <div className={styles.el}>
-                        <a>Contact</a>
+                    <a href="#contact" onClick={scrollToSection} className={styles.el}>
+                        Contact
                         <div className={styles.indicator}></div>
-                    </div>
+                    </a>
                 </Magnetic>
             </div>
         </div>
@@ -68,7 +69,7 @@ export default function index() {
             </Rounded>
         </div>
         <AnimatePresence mode="wait">
-            {isActive && <Nav />}
+            {isActive && <Nav closeMenu={() => setIsActive(false)} />}
         </AnimatePresence>
         </>
     )

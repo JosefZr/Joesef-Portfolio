@@ -45,7 +45,6 @@ export default function Home() {
     <motion.main variants={slideUp} initial="initial" animate="enter" className={styles.landing}>
       <img 
         src="/images/12.jpg"
-        fill={true}
         alt="background"
       />
       <div className={styles.sliderContainer}>

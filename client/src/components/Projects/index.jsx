@@ -7,25 +7,53 @@ import Rounded from "../../common/RoundedButton";
 
 const projects = [
   {
+    title: "Dermoflex Store",
+    src: "/images/dermoflex-store.jpg",
+    colors: ["#f3c6d1", "#e8a0b4", "#c4a484"],
+    description: "E-commerce & Ads",
+    link: "https://dermoflexcosmetics.store",
+  },
+  {
+    title: "Dermoflex Shop",
+    src: "/images/dermoflex-shop.jpg",
+    colors: ["#f0dfba", "#c89b7b", "#6b4a36"],
+    description: "E-commerce & Ads",
+    link: "https://dermoflexcosmetics.shop",
+  },
+  {
+    title: "Mounib Promotion",
+    src: "/images/mounib-promotion.jpg",
+    colors: ["#0e3b36", "#2f6f63", "#f26a1b"],
+    description: "Website (demo)",
+    link: "https://mounib-promotion.vercel.app",
+  },
+  {
+    title: "Lotfi Benyahia",
+    src: "/images/lotfi-benyahia.jpg",
+    colors: ["#1d4ed8", "#06b6d4", "#22c55e"],
+    description: "Development",
+    link: "https://www.lotfibenyahia.com",
+  },
+  {
     title: "Build Ydn",
     src: "/images/buildydn.png",
     colors: ["#f97316", "#06b6d4", "#a855f7"],
     description: "Development",
-    link: "https://lbdentalacademy.com/landing",
+    link: "https://www.lotfibenyahia.com/dental-platform/dentist",
   },
   {
     title: "WC Marketing",
-    src: "/images/wcmarketing.png",
+    src: "/images/lotfi-marketing.jpg",
     colors: ["#f43f5e", "#f59e0b", "#22c55e"],
     description: "Development",
-    link: "https://wcmarketing.com",
+    link: "https://www.lotfibenyahia.com/portfolio",
   },
   {
     title: "Your Network",
     src: "/images/yourdentalnetwork.png",
     colors: ["#06b6d4", "#3b82f6", "#a855f7"],
     description: "Development",
-    link: "https://yourdentalnetwork.com",
+    link: "https://www.lotfibenyahia.com/ai",
   },
   {
     title: "Residanat",
@@ -49,13 +77,6 @@ const projects = [
     link: "https://www.joinlbstomatology.com/dentist",
   },
   {
-    title: "Lb Benyahia",
-    src: "/images/lbbenyahia.png",
-    colors: ["#1d4ed8", "#06b6d4", "#22c55e"],
-    description: "Development",
-    link: "https://lbbenyahia.com",
-  },
-  {
     title: "Sarl Bennour",
     src: "/images/bennour.png",
     colors: ["#0f766e", "#22c55e", "#3b82f6"],
@@ -74,7 +95,7 @@ const projects = [
     src: "/images/light.png",
     colors: ["#374151", "#6b7280", "#3b82f6"],
     description: "Development & Design",
-    link: "https://light-stomatology-git-main-josefzrs-projects.vercel.app/fr",
+    link: "", // the site is offline: shown without a link until it is back
   },
 ];
 
@@ -318,7 +339,7 @@ export default function Home() {
           }}
           style={{ pointerEvents: active ? "auto" : "none" }} // ✅ so click works only when visible
         >
-          View
+          {projects[index].link ? "View" : "Offline"}
         </motion.div>
       </>
     </main>

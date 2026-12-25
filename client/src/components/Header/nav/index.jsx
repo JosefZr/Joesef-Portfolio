@@ -9,25 +9,24 @@ import Footer from './Footer';
 const navItems = [
   {
     title: "Home",
-    href: "/",
+    href: "#home",
   },
   {
     title: "Work",
-    href: "/work",
+    href: "#work",
   },
   {
     title: "About",
-    href: "/about",
+    href: "#about",
   },
   {
     title: "Contact",
-    href: "/contact",
+    href: "#contact",
   },
 ]
 
-export default function index() {
-    const pathname = window.location.pathname;
-  const [selectedIndicator, setSelectedIndicator] = useState(pathname);
+export default function index({ closeMenu }) {
+  const [selectedIndicator, setSelectedIndicator] = useState(navItems[0].href);
 
   return (
     <motion.div 
@@ -38,7 +37,7 @@ export default function index() {
       className={styles.menu}
       >
        <div className={styles.body}>
-            <div onMouseLeave={() => {setSelectedIndicator(pathname)}} className={styles.nav}>
+            <div onMouseLeave={() => {setSelectedIndicator(navItems[0].href)}} className={styles.nav}>
                     <div className={styles.header}>
                         <p>Navigation</p>
                     </div>
@@ -48,7 +47,8 @@ export default function index() {
                         key={index} 
                         data={{...data, index}} 
                         isActive={selectedIndicator == data.href} 
-                        setSelectedIndicator={setSelectedIndicator}>
+                        setSelectedIndicator={setSelectedIndicator}
+                        closeMenu={closeMenu}>
                         </Link>
                       })
                     }

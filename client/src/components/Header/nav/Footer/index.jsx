@@ -18,7 +18,7 @@ export default function index() {
         Instagram
       </a>
       <a
-        href="https://wa.me/0563251943"
+        href="https://wa.me/213563251943"
         target="_blank"
         rel="noopener noreferrer"
       >

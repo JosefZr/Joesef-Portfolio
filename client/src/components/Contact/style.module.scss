@@ -54,6 +54,10 @@
                     top: calc(100% - 50px);
                     display: flex;
                     justify-content: center;
+                    a{
+                        display: flex;
+                        justify-content: center;
+                    }
                 }
             }
             .button{

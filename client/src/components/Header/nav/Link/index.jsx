@@ -1,9 +1,9 @@
 import styles from './style.module.scss';
 import { motion } from 'framer-motion';
 import { slide, scale } from '../../animation';
-import { Link } from 'react-router-dom';
+import { scrollToSection } from '../../../../lib/scrollToSection';
 
-export default function Index({data, isActive, setSelectedIndicator}) {
+export default function Index({data, isActive, setSelectedIndicator, closeMenu}) {
   
     const { title, href, index} = data;
   
@@ -22,7 +22,7 @@ export default function Index({data, isActive, setSelectedIndicator}) {
           animate={isActive ? "open" : "closed"} 
           className={styles.indicator}>
         </motion.div>
-        <Link to={href}>{title}</Link>
+        <a href={href} onClick={(e) => {scrollToSection(e); closeMenu()}}>{title}</a>
       </motion.div>
     )
 }
